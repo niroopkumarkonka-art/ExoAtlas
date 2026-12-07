@@ -1,5 +1,6 @@
 """ExoAtlas REST API – Exoplanet exploration with PCA and clustering."""
 import io
+import os
 import numpy as np
 import pandas as pd
 from flask import Flask, Response, jsonify, request
@@ -372,5 +373,4 @@ def export():
 
 
 if __name__ == "__main__":
-    get_engine()  # warm up caches
-    app.run(debug=False, port=5000, threaded=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
